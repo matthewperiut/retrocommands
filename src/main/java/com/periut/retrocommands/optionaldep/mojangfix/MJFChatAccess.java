@@ -1,15 +1,32 @@
 package com.periut.retrocommands.optionaldep.mojangfix;
 
-// TODO: MJF
-//import pl.telvarost.mojangfixstationapi.client.text.chat.ChatScreenVariables;
+import net.minecraft.client.gui.widget.TextFieldWidget;
+
+import java.lang.reflect.Field;
 
 import static com.periut.retrocommands.RetroCommands.mojangFix;
 
 public class MJFChatAccess {
+    private static Field textField;
+    private static Field chatCursorPosition;
+
+    private static void lookup() throws ReflectiveOperationException {
+        if (textField == null) {
+            Class<?> variables = Class.forName("pl.telvarost.mojangfixstationapi.client.text.chat.ChatScreenVariables");
+            textField = variables.getField("textField");
+            chatCursorPosition = variables.getField("chatCursorPosition");
+        }
+    }
+
+    private static TextFieldWidget getTextField() throws ReflectiveOperationException {
+        lookup();
+        return (TextFieldWidget) textField.get(null);
+    }
+
     public static Integer getCursorPosition() {
         try {
-            return 0;
-//            return ChatScreenVariables.chatCursorPosition;
+            lookup();
+            return chatCursorPosition.getInt(null);
         } catch (Exception e) {
             mojangFix = false;
             return 0;
@@ -18,8 +35,7 @@ public class MJFChatAccess {
 
     public static String getText() {
         try {
-            return "";
-//            return ChatScreenVariables.textField.getText();
+            return getTextField().getText();
         } catch (Exception e) {
             mojangFix = false;
             return "";
@@ -27,7 +43,12 @@ public class MJFChatAccess {
     }
 
     public static void setText(String s) {
-//        if (ChatScreenVariables.textField != null)
-//            ChatScreenVariables.textField.setText(s);
+        try {
+            TextFieldWidget field = getTextField();
+            if (field != null)
+                field.setText(s);
+        } catch (Exception e) {
+            mojangFix = false;
+        }
     }
 }
