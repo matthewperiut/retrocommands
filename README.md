@@ -3,9 +3,24 @@
  + it has an extensible API.
  + No dependencies required
 
+## 0.8.0: this is now RetroAPI's command system
+Commands moved into [RetroAPI](https://github.com/matthewperiut/RetroAPI). From 0.8.0 this mod is that
+same command system (Brigadier, suggestions, selectors, server sync) on its own, for people who want
+commands without the rest of RetroAPI.
+
+ + **With RetroAPI installed, Retro Commands is not loaded.** RetroAPI provides the `retrocommands`
+   mod id itself, so Fabric Loader picks RetroAPI and leaves this jar alone. Having both is harmless.
+ + **Mods written against the old API keep working** with either one: `com.periut.retrocommands.api`
+   (`Command`, `CommandRegistry`, `SummonRegistry`, `PosParse`) and `SharedCommandSource` are still
+   there, and `isModLoaded("retrocommands")` is true under both.
+ + `/gamemode`, `/fly`, `/noclip` and `/gamerule` drive RetroAPI systems and only exist with RetroAPI.
+ + New commands should use `com.periut.retroapi.commands.api.CommandRegistrationCallback`.
+
+Everything under `src/main/java` is copied from RetroAPI by `./sync-from-retroapi.sh <retroapi checkout>`;
+`src/shim/java` holds the small stand-ins for the parts of RetroAPI that code only touches.
+
 ## Optional Dependencies
- + To access /tp with dimensions, install STAPI
- + To access /gamemode, install BHCreative
+ + To change dimension with /tp, install STAPI (or use RetroAPI)
 
 ## Help
 + Use `/help` in-game
@@ -76,7 +91,7 @@ public static void init_of_some_sort()
 }
 ```
 
-implement `api.com.periut.retrocommands.Command`  
+implement `com.periut.retrocommands.api.Command` and pass it to `CommandRegistry.add`  
 
 register with `api.com.periut.retrocommands.CommandRegistry`  
 `CommandRegistry.add(new Command())`  

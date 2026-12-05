@@ -9,6 +9,12 @@ public class PosParse {
 
     public boolean valid = true;
 
+    public PosParse(double x, double y, double z) {
+        this.x = x;
+        this.y = y;
+        this.z = z;
+    }
+
     public PosParse(PlayerEntity player) {
         x = player.x;
         y = player.y;

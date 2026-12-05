@@ -1,7 +1,7 @@
 plugins {
 	id 'maven-publish'
-	id 'net.fabricmc.fabric-loom-remap' version '1.15.+'
-	id 'ploceus' version '1.15-SNAPSHOT'
+	id 'net.fabricmc.fabric-loom-remap' version '1.17.13'
+	id 'ploceus' version '1.17.4'
 	// Emits retrocommands-<version>-babric.jar: reverse-converted to babric and bundled with OSL.
 	id 'com.periut.retroconvert' version '1.0.0'
 }
@@ -17,20 +17,25 @@ loom {
 	accessWidenerPath = file("src/main/resources/retrocommands.accesswidener")
 }
 
-// The OSL gen2 modules retrocommands actually needs, jar-in-jar'd so the mod runs standalone.
-// osl-networking hard-depends on core, entrypoints and lifecycle-events, and networking-impl
-// provides the b1.7.3 implementation. Versions track OSL 0.18.0.
+// Everything under src/main/java is RetroAPI's command system, copied byte for byte by
+// sync-from-retroapi.sh. src/shim/java holds the reduced stand-ins for the parts of RetroAPI
+// that code merely touches (registries, game modes, game rules, dimensions).
+sourceSets.main.java.srcDir 'src/shim/java'
+
+// The OSL gen2 modules the command system needs, jar-in-jar'd so the mod runs standalone.
+// Same set and versions as RetroAPI (OSL 0.27.0): osl-networking needs the other five.
 //
 // These are nested into the ornithe jar by `include` below. The -babric jar is produced by
 // reverse-converting that jar, and retroconvert reverse-converts META-INF/jars/ entries along
 // with it - so the babric jar carries the same modules, babric-mapped. One source of truth for
 // both flavours; do NOT also list them in `retroconvert { bundle ... }` or they land twice.
 ext.oslModules = [
-	"net.ornithemc.osl-gen2:core:0.7.1",
-	"net.ornithemc.osl-gen2:entrypoints:0.6.0+mca1.0.1_01-mc1.5.2",
-	"net.ornithemc.osl-gen2:lifecycle-events:0.6.0+mcb1.3-mcb1.7.3",
-	"net.ornithemc.osl-gen2:networking:0.9.0+mcb1.0-mc13w39b",
-	"net.ornithemc.osl-gen2:networking-impl:0.1.1+mcb1.5-mc11w48a",
+	"net.ornithemc.osl-gen2:core:0.13.1+mca1.0.1_01-mc14w26c",
+	"net.ornithemc.osl-gen2:entrypoints:0.6.1+mca1.0.1_01-mc1.5.2",
+	"net.ornithemc.osl-gen2:lifecycle-events:0.7.0+mca1.0.1_01-mc12w17a",
+	"net.ornithemc.osl-gen2:networking:0.12.2+mcb1.0-mc13w39b",
+	"net.ornithemc.osl-gen2:executors:0.1.1+mcin-20100128-2304-mcb1.9-pre2",
+	"net.ornithemc.osl-gen2:text-components:0.2.1+mca1.0.1_01-mc13w19a",
 ]
 
 repositories {
@@ -42,6 +47,12 @@ repositories {
 	maven { url = "https://maven.ornithemc.net/releases" }
 	maven { url = "https://matthewperiut.github.io/repository" }
 	maven { url = "https://jitpack.io/" }
+	// Loom >= 1.17 claims the whole org.lwjgl group for Mojang's libraries repo; starac also wants
+	// natives that only exist on Central, so claim the group for Central too.
+	exclusiveContent {
+		forRepository { mavenCentral() }
+		filter { includeGroup('org.lwjgl') }
+	}
 	mavenCentral()
 	exclusiveContent {
 		forRepository {
@@ -71,14 +82,14 @@ dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 
-	mappings(ploceus.mappings("net.glasslauncher:biny-ornithe:b1.7.3+build.${project.biny_mappings}:mergedv2"))
-
 	clientExceptions ploceus.raven(project.client_raven_build, 'client')
 	serverExceptions ploceus.raven(project.server_raven_build, 'server')
 	clientSignatures ploceus.sparrow(project.client_sparrow_build, 'client')
 	serverSignatures ploceus.sparrow(project.server_sparrow_build, 'server')
 	clientNests "net.glasslauncher:biny-nests:b1.7.3-client+build.${project.client_nests_build}"
 	serverNests "net.glasslauncher:biny-nests:b1.7.3-server+build.${project.server_nests_build}"
+	// After the six above: ploceus >= 1.17 resolves them when mappings(...) is evaluated.
+	mappings(ploceus.mappings("net.glasslauncher:biny-ornithe:b1.7.3+build.${project.biny_mappings}:mergedv2"))
 
 	// The loader is supplied by whatever launches the mod; we only compile and dev-run against it.
 	modCompileOnly "net.fabricmc:fabric-loader:${project.loader_version}"
@@ -88,15 +99,12 @@ dependencies {
 	// where the launcher would otherwise be missing a logging backend.
 	localRuntime "org.slf4j:slf4j-api:1.8.0-beta4"
 	localRuntime 'org.apache.logging.log4j:log4j-slf4j18-impl:2.17.2'
-	localRuntime("io.github.llamalad7:mixinextras-fabric:${mixinextras_version}")
+	compileOnly "io.github.llamalad7:mixinextras-fabric:${mixinextras_version}"
+	localRuntime "io.github.llamalad7:mixinextras-fabric:${mixinextras_version}"
 	localRuntime "blue.endless:jankson:1.2.1"
 	localRuntime 'com.google.guava:guava:33.2.1-jre'
 
 	modCompileOnly "net.modificationstation:StationAPI:${project.stapi_version}"
-
-	// API Extensions. Optional at runtime and gated behind isModLoaded("retroapi"), so
-	// compile-only - a consumer of retrocommands must never inherit it.
-	modCompileOnly("com.periut:retroapi:${project.retroapi_version}") { transitive false }
 
 	// OSL: compile against it, dev-run against it, and ship it nested rather than as a
 	// published coordinate. `include` is not a published configuration, so this embeds the

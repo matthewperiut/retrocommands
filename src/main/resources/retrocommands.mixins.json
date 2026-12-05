@@ -1,27 +1,29 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.periut.retrocommands.mixin",
+  "package": "com.periut.retroapi.mixin",
   "compatibilityLevel": "JAVA_21",
-  "plugin": "com.periut.retrocommands.mixin.plugin.RetroCommandsMixinPlugin",
+  "plugin": "com.periut.retroapi.mixin.RetroAPIMixinPlugin",
   "mixins": [
-    "access.EntityAccessor",
-    "feature.BlockBaseMixin",
-    "feature.MixinItemInstance",
-    "feature.PlayerBaseMixin"
-  ],
-  "server": [
-    "access.ServerPlayerPacketHandlerAccessor",
-    "communicate.PlayerManagerMixin",
-    "intercept.CommandManagerMixin",
-    "intercept.ServerPlayerPacketHandlerMixin"
+    "entity.EntityRegistryAccessor",
+    "commands.access.EntityAccessor",
+    "commands.feature.BlockBaseMixin",
+    "commands.feature.MixinItemInstance",
+    "commands.feature.PlayerBaseMixin"
   ],
   "client": [
-    "client.ChatScreenMixin",
-    "client.MinecraftMixinChatEnabler",
-    "communicate.ClientPlayNetworkHandlerMixin",
-    "intercept.AbstractClientPlayerMixin",
-    "intercept.ClientPlayerMixin"
+    "commands.access.InGameHudAccessor",
+    "commands.client.InGameHudChatMixin",
+    "commands.client.MinecraftChatScreenMixin",
+    "commands.client.MinecraftMixinChatEnabler",
+    "commands.communicate.ClientPlayNetworkHandlerMixin",
+    "commands.intercept.AbstractClientPlayerMixin",
+    "commands.intercept.ClientPlayerMixin"
+  ],
+  "server": [
+    "commands.communicate.PlayerManagerMixin",
+    "commands.intercept.CommandManagerMixin",
+    "commands.intercept.ServerPlayerPacketHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

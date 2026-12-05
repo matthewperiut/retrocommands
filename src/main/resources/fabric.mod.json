@@ -3,35 +3,39 @@
   "id": "retrocommands",
   "version": "${version}",
   "name": "Retro Commands",
-  "description": "Adds commands to singleplayer!",
+  "description": "Commands for b1.7.3, in singleplayer and on servers. The same command system RetroAPI ships; not loaded when RetroAPI is installed.",
   "authors": [
     "slainlight"
   ],
   "contact": {
-    "homepage": "https://glass-launcher.net/",
-    "sources": "https://github.com/calmilamsy/BIN-fabric-example-mod"
+    "sources": "https://github.com/matthewperiut/retrocommands"
   },
   "license": "CC0-1.0",
   "icon": "assets/spc/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "com.periut.retrocommands.RetroCommands"
+    "init": [
+      "com.periut.retrocommands.RetroCommandsMod::init"
     ],
-    "client": [
-      "com.periut.retrocommands.util.NetworkingUtil"
+    "client-init": [
+      "com.periut.retrocommands.RetroCommandsMod::initClient"
+    ],
+    "server-init": [
+      "com.periut.retrocommands.RetroCommandsMod::initServer"
     ]
   },
   "mixins": [
     "retrocommands.mixins.json"
   ],
   "depends": {
+    "fabricloader": ">=0.17.3",
     "minecraft": "1.0.0-beta.7.3",
-    "osl-networking": "*"
+    "osl-entrypoints": ">=0.5.0",
+    "osl-lifecycle-events": ">=0.6.0",
+    "osl-networking": ">=0.12.2-"
   },
   "suggests": {
-    "station-dimensions-v0": "*",
-    "bhcreative": "*"
+    "stationapi": "*"
   },
   "accessWidener": "retrocommands.accesswidener"
 }

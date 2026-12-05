@@ -1,6 +1,122 @@
-accessWidener	v1 named
+accessWidener v2 named
+
+# Block fields
+transitive-accessible field net/minecraft/block/Block id I
+transitive-mutable field net/minecraft/block/Block id I
+transitive-accessible field net/minecraft/block/Block translationKey Ljava/lang/String;
+transitive-mutable field net/minecraft/block/Block translationKey Ljava/lang/String;
+
+# Block static arrays (for expansion beyond 256)
+transitive-accessible field net/minecraft/block/Block BLOCKS [Lnet/minecraft/block/Block;
+transitive-mutable field net/minecraft/block/Block BLOCKS [Lnet/minecraft/block/Block;
+transitive-accessible field net/minecraft/block/Block BLOCKS_OPAQUE [Z
+transitive-mutable field net/minecraft/block/Block BLOCKS_OPAQUE [Z
+transitive-accessible field net/minecraft/block/Block BLOCKS_LIGHT_OPACITY [I
+transitive-mutable field net/minecraft/block/Block BLOCKS_LIGHT_OPACITY [I
+transitive-accessible field net/minecraft/block/Block BLOCKS_ALLOW_VISION [Z
+transitive-mutable field net/minecraft/block/Block BLOCKS_ALLOW_VISION [Z
+transitive-accessible field net/minecraft/block/Block BLOCKS_WITH_ENTITY [Z
+transitive-mutable field net/minecraft/block/Block BLOCKS_WITH_ENTITY [Z
+transitive-accessible field net/minecraft/block/Block BLOCKS_RANDOM_TICK [Z
+transitive-mutable field net/minecraft/block/Block BLOCKS_RANDOM_TICK [Z
+transitive-accessible field net/minecraft/block/Block BLOCKS_LIGHT_LUMINANCE [I
+transitive-mutable field net/minecraft/block/Block BLOCKS_LIGHT_LUMINANCE [I
+transitive-accessible field net/minecraft/block/Block BLOCKS_IGNORE_META_UPDATE [Z
+transitive-mutable field net/minecraft/block/Block BLOCKS_IGNORE_META_UPDATE [Z
+
+# Stats arrays (for expansion beyond 256)
+transitive-accessible field net/minecraft/stat/Stats MINE_BLOCK [Lnet/minecraft/stat/Stat;
+transitive-mutable field net/minecraft/stat/Stats MINE_BLOCK [Lnet/minecraft/stat/Stat;
+transitive-accessible field net/minecraft/stat/Stats CRAFTED [Lnet/minecraft/stat/Stat;
+transitive-mutable field net/minecraft/stat/Stats CRAFTED [Lnet/minecraft/stat/Stat;
+transitive-accessible field net/minecraft/stat/Stats USED [Lnet/minecraft/stat/Stat;
+transitive-mutable field net/minecraft/stat/Stats USED [Lnet/minecraft/stat/Stat;
+transitive-accessible field net/minecraft/stat/Stats BROKEN [Lnet/minecraft/stat/Stat;
+transitive-mutable field net/minecraft/stat/Stats BROKEN [Lnet/minecraft/stat/Stat;
+
+# Achievement / Stat fields (registration + screen page filtering)
+transitive-accessible field net/minecraft/stat/Stat id I
+transitive-accessible field net/minecraft/achievement/Achievement parent Lnet/minecraft/achievement/Achievement;
+transitive-accessible field net/minecraft/achievement/Achievements ACHIEVEMENTS Ljava/util/List;
+transitive-mutable field net/minecraft/achievement/Achievements ACHIEVEMENTS Ljava/util/List;
+
+# Block sound group (top-level class in biny 57cc158, not a Block inner class)
+transitive-accessible class net/minecraft/sound/BlockSoundGroup
+
+# Block constructor
+transitive-accessible method net/minecraft/block/Block <init> (ILnet/minecraft/block/material/Material;)V
+
+# Block protected methods
+transitive-accessible method net/minecraft/block/Block setSoundGroup (Lnet/minecraft/sound/BlockSoundGroup;)Lnet/minecraft/block/Block;
+transitive-accessible method net/minecraft/block/Block setHardness (F)Lnet/minecraft/block/Block;
+transitive-accessible method net/minecraft/block/Block setResistance (F)Lnet/minecraft/block/Block;
+transitive-accessible method net/minecraft/block/Block setLuminance (F)Lnet/minecraft/block/Block;
+transitive-accessible method net/minecraft/block/Block setOpacity (I)Lnet/minecraft/block/Block;
+
+# Vanilla fluent setters + tool ctors consumers call from registration code (Fabric-API-style convenience)
+transitive-accessible method net/minecraft/item/Item setHasSubtypes (Z)Lnet/minecraft/item/Item;
+transitive-accessible method net/minecraft/item/Item setMaxDamage (I)Lnet/minecraft/item/Item;
+transitive-accessible method net/minecraft/block/Block ignoreMetaUpdates ()Lnet/minecraft/block/Block;
+transitive-accessible method net/minecraft/block/Block disableTrackingStatistics ()Lnet/minecraft/block/Block;
+transitive-accessible method net/minecraft/item/PickaxeItem <init> (ILnet/minecraft/item/ToolMaterial;)V
+transitive-accessible method net/minecraft/item/AxeItem <init> (ILnet/minecraft/item/ToolMaterial;)V
+
+# Item fields
+transitive-accessible field net/minecraft/item/Item id I
+transitive-mutable field net/minecraft/item/Item id I
+transitive-accessible field net/minecraft/item/Item translationKey Ljava/lang/String;
+transitive-mutable field net/minecraft/item/Item translationKey Ljava/lang/String;
+
+# Item constructor
+transitive-accessible method net/minecraft/item/Item <init> (I)V
+
+# BlockItem fields
+transitive-accessible field net/minecraft/item/BlockItem blockId I
+transitive-mutable field net/minecraft/item/BlockItem blockId I
+
+# Biome weather flags (so a custom-dimension biome can disable rain/snow)
+transitive-accessible field net/minecraft/world/biome/Biome hasRain Z
+transitive-mutable field net/minecraft/world/biome/Biome hasRain Z
+transitive-accessible field net/minecraft/world/biome/Biome hasSnow Z
+transitive-mutable field net/minecraft/world/biome/Biome hasSnow Z
+
+# Block.setUnbreakable(): exposed through RetroBlockAccess.unbreakable() so an indestructible block
+# needs no subclass just to reach a protected setter.
+transitive-accessible method net/minecraft/block/Block setUnbreakable ()Lnet/minecraft/block/Block;
+
+# Particle internals, so RetroSpriteParticle (and mod particle classes) can set up a particle without
+# reimplementing Particle: sprite slot, size, color, age and fall speed.
+transitive-accessible field net/minecraft/client/particle/Particle textureId I
+transitive-mutable field net/minecraft/client/particle/Particle textureId I
+transitive-accessible field net/minecraft/client/particle/Particle scale F
+transitive-mutable field net/minecraft/client/particle/Particle scale F
+transitive-accessible field net/minecraft/client/particle/Particle red F
+transitive-mutable field net/minecraft/client/particle/Particle red F
+transitive-accessible field net/minecraft/client/particle/Particle green F
+transitive-mutable field net/minecraft/client/particle/Particle green F
+transitive-accessible field net/minecraft/client/particle/Particle blue F
+transitive-mutable field net/minecraft/client/particle/Particle blue F
+transitive-accessible field net/minecraft/client/particle/Particle particleAge I
+transitive-mutable field net/minecraft/client/particle/Particle particleAge I
+transitive-accessible field net/minecraft/client/particle/Particle maxParticleAge I
+transitive-mutable field net/minecraft/client/particle/Particle maxParticleAge I
+transitive-accessible field net/minecraft/client/particle/Particle gravityStrength F
+transitive-mutable field net/minecraft/client/particle/Particle gravityStrength F
+transitive-accessible field net/minecraft/client/particle/Particle xOffset D
+transitive-accessible field net/minecraft/client/particle/Particle yOffset D
+transitive-accessible field net/minecraft/client/particle/Particle zOffset D
+transitive-accessible method net/minecraft/client/particle/Particle getGroup ()I
+
+# Commands API. Not transitive: these are RetroAPI's own needs (naming a mob for /summon, the
+# entity-id tables behind entity selectors, and character widths for the chat suggestion box),
+# not part of what a consuming mod compiles against.
 accessible method net/minecraft/entity/Entity getRegistryEntry ()Ljava/lang/String;
 accessible field net/minecraft/entity/EntityRegistry idToClass Ljava/util/Map;
 accessible field net/minecraft/entity/EntityRegistry classToId Ljava/util/Map;
 accessible field net/minecraft/client/font/TextRenderer characterWidths [I
-accessible method net/minecraft/block/SpawnerBlock <init> (II)V
+
+# Achievement description. The score achievements rewrite this live rather than shipping a
+# translation per possible value - getTranslatedDescription returns it verbatim when the achievement
+# has no stat formatter, which is true of every one they build. It is final, so writing it from a
+# generated @Accessor is an IllegalAccessError on a modern JVM; this is what makes the write legal.
+transitive-mutable field net/minecraft/achievement/Achievement translationKey Ljava/lang/String;
