@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import net.minecraft.client.gui.screen.Screen;
 
 /**
  * The completion window and the coloured command line, backported from modern Minecraft.
@@ -60,7 +61,7 @@ public class CommandSuggestor extends DrawContext {
     private static final int SELECTED_COLOR = 0xFFFF00;
     private static final int UNSELECTED_COLOR = 0xAAAAAA;
 
-    private final net.minecraft.client.gui.screen.Screen owner;
+    private final Screen owner;
     private final RetroTextField input;
     private final TextRenderer textRenderer;
 
@@ -92,7 +93,7 @@ public class CommandSuggestor extends DrawContext {
         this(owner, input, textRenderer, false);
     }
 
-    public CommandSuggestor(final net.minecraft.client.gui.screen.Screen owner, final RetroTextField input,
+    public CommandSuggestor(final Screen owner, final RetroTextField input,
                             final TextRenderer textRenderer, final boolean commandsOnly) {
         this.owner = owner;
         this.input = input;

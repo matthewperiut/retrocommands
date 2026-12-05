@@ -34,7 +34,6 @@ public class CommandRegistry {
     private static void register(CommandDispatcher<RetroCommandSource> dispatcher, RegistrationEnvironment environment,
                                  Command command) {
         if (command.name() == null || (command.disableInSingleplayer() && environment.isIntegrated())) return;
-        // ponytail: Command.manual() is not wired into /help; add a /help <name> hook if a mod misses it.
         dispatcher.register(LiteralArgumentBuilder.<RetroCommandSource>literal(command.name())
             .requires(source -> !command.needsPermissions() || source.hasPermissionLevel(RetroCommandSource.LEVEL_MODERATOR))
             .executes(context -> run(command, context))
@@ -57,6 +56,18 @@ public class CommandRegistry {
                     return words.buildFuture();
                 })
                 .executes(context -> run(command, context))));
+    }
+
+    /** {@code /help <name>}: an old command explains itself. False if the name is not one of ours to explain. */
+    public static boolean manual(RetroCommandSource source, String name) {
+        for (Command command : COMMANDS) {
+            if (name.equals(command.name())
+                && (!command.needsPermissions() || source.hasPermissionLevel(RetroCommandSource.LEVEL_MODERATOR))) {
+                command.manual(new SharedCommandSource(source));
+                return true;
+            }
+        }
+        return false;
     }
 
     private static int run(Command command, CommandContext<RetroCommandSource> context) {

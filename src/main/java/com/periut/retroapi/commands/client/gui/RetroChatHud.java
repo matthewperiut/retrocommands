@@ -10,6 +10,8 @@ import org.lwjgl.opengl.GL11;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.util.ScreenScaler;
 
 /**
  * The chat window, replacing beta's ten fading lines.
@@ -214,7 +216,7 @@ public class RetroChatHud {
         if (minecraft == null) {
             return 240;
         }
-        return new net.minecraft.client.util.ScreenScaler(minecraft.options, minecraft.displayWidth, minecraft.displayHeight).getScaledHeight();
+        return new ScreenScaler(minecraft.options, minecraft.displayWidth, minecraft.displayHeight).getScaledHeight();
     }
 
     private static TextRenderer textRenderer() {
@@ -223,6 +225,6 @@ public class RetroChatHud {
     }
 
     private static Minecraft minecraft() {
-        return (Minecraft) net.fabricmc.loader.api.FabricLoader.getInstance().getGameInstance();
+        return (Minecraft) FabricLoader.getInstance().getGameInstance();
     }
 }

@@ -47,6 +47,7 @@ import com.periut.retroapi.text.Texts;
 
 import java.util.HashMap;
 import java.util.Map;
+import com.periut.retroapi.RetroAPI;
 
 /**
  * Owns the command tree: builds it, runs commands against it, and trims copies of it for clients.
@@ -147,7 +148,7 @@ public class RetroCommandManager {
             // A command throwing is a bug in that command, not input the player can fix; say so
             // rather than letting it escape into the chat handler and disconnect them.
             source.sendError(Text.literal("Command failed: " + (ex.getMessage() == null ? ex.getClass().getSimpleName() : ex.getMessage())));
-            com.periut.retroapi.RetroAPI.LOGGER.warn("Command '" + command + "' threw " + ex);
+            RetroAPI.LOGGER.warn("Command '" + command + "' threw " + ex);
             return 0;
         }
     }

@@ -14,6 +14,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 
 /**
  * The client's view of the command system.
@@ -94,7 +95,7 @@ public final class ClientCommands {
      * @param refined called on the main thread when the server improves on the local answer, or never
      */
     public static CompletableFuture<Suggestions> suggest(final ParseResults<RetroCommandSource> parse, final int cursor,
-                                                         final java.util.function.Consumer<Suggestions> refined) {
+                                                         final Consumer<Suggestions> refined) {
         final CompletableFuture<Suggestions> local = getDispatcher().getCompletionSuggestions(parse, cursor);
 
         if (RetroCommands.mp_rc && isRemote()) {

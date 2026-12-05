@@ -14,6 +14,9 @@ import static com.periut.retroapi.commands.RetroCommandManager.argument;
 import static com.periut.retroapi.commands.RetroCommandManager.literal;
 import static com.mojang.brigadier.arguments.BoolArgumentType.bool;
 import static com.mojang.brigadier.arguments.BoolArgumentType.getBool;
+import com.mojang.brigadier.arguments.BoolArgumentType;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.periut.retroapi.commands.RetroCommandManager;
 
 /**
  * {@code /god [enabled]} - invincibility, checked by the damage mixin.
@@ -39,7 +42,7 @@ public final class GodCommand {
                 .executes(context -> set(context.getSource(), getBool(context, "enabled")))));
     }
 
-    private static int set(final RetroCommandSource source, final boolean enabled) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+    private static int set(final RetroCommandSource source, final boolean enabled) throws CommandSyntaxException {
         final PlayerEntity player = source.getPlayerOrThrow();
         INVINCIBLE.put(player.name, enabled);
         source.sendFeedback(Text.literal("God mode " + (enabled ? "activated" : "deactivated")));

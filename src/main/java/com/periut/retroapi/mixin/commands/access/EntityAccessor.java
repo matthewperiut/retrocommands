@@ -3,11 +3,12 @@ package com.periut.retroapi.mixin.commands.access;
 import net.minecraft.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
+import net.minecraft.entity.data.DataTracker;
 
 @Mixin(Entity.class)
 public interface EntityAccessor {
     @Accessor("dataTracker")
-    net.minecraft.entity.data.DataTracker getDataTracker();
+    DataTracker getDataTracker();
 
     /**
      * {@code fallDistance} is protected on Entity, and a mixin cannot {@code @Shadow} a field it inherits

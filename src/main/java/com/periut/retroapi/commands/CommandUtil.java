@@ -14,6 +14,8 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 
 import java.util.List;
+import com.periut.retroapi.commands.api.ItemInstanceStr;
+import com.periut.retroapi.commands.argument.EntityNames;
 
 /** Small operations several commands need, kept in one place rather than copied between them. */
 public final class CommandUtil {
@@ -63,7 +65,7 @@ public final class CommandUtil {
 
     /** Whether this stack holds something beyond id/count/damage, which beta's merge cannot carry. */
     private static boolean carriesStackData(final ItemStack stack) {
-        final String spawnerEntity = ((com.periut.retroapi.commands.api.ItemInstanceStr) (Object) stack).spc$getStr();
+        final String spawnerEntity = ((ItemInstanceStr) (Object) stack).spc$getStr();
         return spawnerEntity != null && !spawnerEntity.isEmpty();
     }
 
@@ -109,7 +111,7 @@ public final class CommandUtil {
             if (i > 0) {
                 builder.append(i == entities.size() - 1 ? " and " : ", ");
             }
-            builder.append(com.periut.retroapi.commands.argument.EntityNames.displayName(entities.get(i)));
+            builder.append(EntityNames.displayName(entities.get(i)));
         }
         return builder.toString();
     }

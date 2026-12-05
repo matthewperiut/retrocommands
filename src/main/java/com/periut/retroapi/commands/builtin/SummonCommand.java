@@ -29,6 +29,12 @@ import static com.periut.retroapi.commands.argument.NbtCompoundArgumentType.getN
 import static com.periut.retroapi.commands.argument.NbtCompoundArgumentType.nbtCompound;
 import static com.periut.retroapi.commands.argument.Vec3ArgumentType.getVec3;
 import static com.periut.retroapi.commands.argument.Vec3ArgumentType.vec3;
+import com.periut.retroapi.commands.RetroCommandManager;
+import com.periut.retroapi.commands.argument.EntitySummonArgumentType;
+import com.periut.retroapi.commands.argument.NbtCompoundArgumentType;
+import com.periut.retroapi.commands.argument.Vec3ArgumentType;
+import com.periut.retrocommands.api.SummonRegistry;
+import java.util.Locale;
 
 /**
  * {@code /summon <entity> [pos] [nbt]}, in modern Minecraft's shape.
@@ -66,7 +72,7 @@ public final class SummonCommand {
         final String name = EntityNames.displayName(id);
 
         // A factory registered through the old Retro Commands API wins, as it did there.
-        Entity entity = com.periut.retrocommands.api.SummonRegistry.create(id, world, position.x(), position.y(), position.z());
+        Entity entity = SummonRegistry.create(id, world, position.x(), position.y(), position.z());
         if (entity == null) {
             entity = EntityRegistry.create(id, world);
         }
@@ -129,7 +135,7 @@ public final class SummonCommand {
 
         final SuggestionsBuilder keys = builder.createOffset(builder.getStart() + lastBreak + 1);
         for (final String key : EntityAttributes.keys(id, context.getSource().getWorld())) {
-            if (key.toLowerCase(java.util.Locale.ROOT).startsWith(partial.toLowerCase(java.util.Locale.ROOT))) {
+            if (key.toLowerCase(Locale.ROOT).startsWith(partial.toLowerCase(Locale.ROOT))) {
                 keys.suggest(key + ":");
             }
         }

@@ -28,6 +28,10 @@ import static com.periut.retroapi.commands.argument.EntityArgumentType.getEntiti
 import static com.periut.retroapi.commands.argument.EntityArgumentType.getEntity;
 import static com.periut.retroapi.commands.argument.Vec3ArgumentType.getVec3;
 import static com.periut.retroapi.commands.argument.Vec3ArgumentType.vec3;
+import com.periut.retroapi.commands.argument.DimensionArgumentType;
+import com.periut.retroapi.commands.argument.EntityArgumentType;
+import com.periut.retroapi.commands.argument.EntityNames;
+import com.periut.retroapi.commands.argument.Vec3ArgumentType;
 
 /**
  * {@code /teleport}, aliased to {@code /tp}, in modern Minecraft's four shapes: move yourself to a
@@ -94,7 +98,7 @@ public final class TeleportCommand {
         }
 
         source.sendFeedback(Text.literal("Teleported " + CommandUtil.joinNames(targets) + " to "
-            + com.periut.retroapi.commands.argument.EntityNames.displayName(destination)));
+            + EntityNames.displayName(destination)));
         return Command.SINGLE_SUCCESS;
     }
 

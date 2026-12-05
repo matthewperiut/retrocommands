@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.TreeSet;
+import net.minecraft.block.Block;
+import net.minecraft.item.Item;
 
 /**
  * Turns what a player typed into an item id.
@@ -56,12 +58,12 @@ public final class ItemIds {
                 return new VanillaItem(id, 0);
             }
         }
-        final net.minecraft.item.Item registered = RetroRegistry.getItemByStringId(namespace + ":" + path);
+        final Item registered = RetroRegistry.getItemByStringId(namespace + ":" + path);
         if (registered != null) {
             return new VanillaItem(registered.id, 0);
         }
         // Blocks registered without an explicit item form still have one; ask for the block too.
-        final net.minecraft.block.Block block = RetroRegistry.getBlockByStringId(namespace + ":" + path);
+        final Block block = RetroRegistry.getBlockByStringId(namespace + ":" + path);
         if (block != null) {
             return new VanillaItem(block.id, 0);
         }
@@ -89,7 +91,7 @@ public final class ItemIds {
             return VanillaIds.NAMESPACE + ":" + vanilla;
         }
 
-        final net.minecraft.item.Item item = itemAt(id);
+        final Item item = itemAt(id);
         if (item == null) {
             return null;
         }
@@ -107,8 +109,8 @@ public final class ItemIds {
 
         // A block's item is not in the item registry - the block is what was registered - so an id in
         // block range asks the block registry instead.
-        if (id >= 0 && id < net.minecraft.block.Block.BLOCKS.length) {
-            final net.minecraft.block.Block block = net.minecraft.block.Block.BLOCKS[id];
+        if (id >= 0 && id < Block.BLOCKS.length) {
+            final Block block = Block.BLOCKS[id];
             if (block != null) {
                 // No StationAPI branch: its bridge names items, and under StationAPI a block's item is
                 // in its item registry anyway, so the lookup above has already answered.
@@ -126,12 +128,12 @@ public final class ItemIds {
      * Reaching {@code Item.ITEMS} runs the item and block class initialisers, and those failing
      * raises an Error rather than an exception - never worth taking a command down for.
      */
-    private static net.minecraft.item.Item itemAt(final int id) {
+    private static Item itemAt(final int id) {
         try {
-            if (id < 0 || id >= net.minecraft.item.Item.ITEMS.length) {
+            if (id < 0 || id >= Item.ITEMS.length) {
                 return null;
             }
-            return net.minecraft.item.Item.ITEMS[id];
+            return Item.ITEMS[id];
         } catch (final RuntimeException | LinkageError ignored) {
             return null;
         }

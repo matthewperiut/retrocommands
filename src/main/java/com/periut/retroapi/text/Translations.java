@@ -7,6 +7,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
+import java.io.IOException;
 
 /**
  * Looks up a translation key, from whichever source can actually answer.
@@ -90,7 +91,7 @@ public final class Translations {
         return bundled;
     }
 
-    private static void read(final InputStream stream) throws java.io.IOException {
+    private static void read(final InputStream stream) throws IOException {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
             String line;
             while ((line = reader.readLine()) != null) {

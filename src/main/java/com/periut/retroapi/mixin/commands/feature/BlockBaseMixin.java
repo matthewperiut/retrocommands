@@ -15,6 +15,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
+import com.periut.retroapi.RetroAPI;
+import com.periut.retroapi.entity.spawnegg.Spawners;
 
 @Mixin(Block.class)
 public class BlockBaseMixin {
@@ -54,10 +56,10 @@ public class BlockBaseMixin {
                 if (entity instanceof LivingEntity) {
                     // Through Spawners rather than straight at the block entity: same assignment, plus
                     // the dirty mark that gets the mob to every client watching the chunk.
-                    com.periut.retroapi.entity.spawnegg.Spawners.setMob(i, j, k, l, entity.getRegistryEntry());
+                    Spawners.setMob(i, j, k, l, entity.getRegistryEntry());
                 }
             } catch (Exception e) {
-                System.out.println(e.getMessage());
+                RetroAPI.LOGGER.warn("Could not set the spawner's mob: {}", e.toString());
             }
         }
     }

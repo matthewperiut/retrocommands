@@ -1,5 +1,7 @@
 package com.periut.retroapi.client.gui;
 
+import org.lwjgl.input.Keyboard;
+
 /**
  * LWJGL 2 key codes, as compile-time constants.
  *
@@ -37,12 +39,12 @@ public final class RetroKeys {
     }
 
     public static boolean isShiftDown() {
-        return org.lwjgl.input.Keyboard.isKeyDown(LSHIFT) || org.lwjgl.input.Keyboard.isKeyDown(RSHIFT);
+        return Keyboard.isKeyDown(LSHIFT) || Keyboard.isKeyDown(RSHIFT);
     }
 
     /** Mac keyboards drive shortcuts from Command, not Control. */
     public static boolean isControlDown() {
-        return org.lwjgl.input.Keyboard.isKeyDown(LCONTROL) || org.lwjgl.input.Keyboard.isKeyDown(RCONTROL)
-            || org.lwjgl.input.Keyboard.isKeyDown(LMETA) || org.lwjgl.input.Keyboard.isKeyDown(RMETA);
+        return Keyboard.isKeyDown(LCONTROL) || Keyboard.isKeyDown(RCONTROL)
+            || Keyboard.isKeyDown(LMETA) || Keyboard.isKeyDown(RMETA);
     }
 }

@@ -22,6 +22,8 @@ import net.ornithemc.osl.networking.api.PacketBuffer;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
 
 /**
  * Names argument types so a command tree can cross the network, the job modern Minecraft's
@@ -115,8 +117,8 @@ public final class ArgumentTypes {
     }
 
     private static <T extends ArgumentType<?>> void register(final String id, final Class<T> type,
-                                                             final java.util.function.BiConsumer<T, PacketBuffer> writer,
-                                                             final java.util.function.Function<PacketBuffer, T> reader) {
+                                                             final BiConsumer<T, PacketBuffer> writer,
+                                                             final Function<PacketBuffer, T> reader) {
         register(id, type, new Serializer<T>() {
             @Override
             public void write(final T value, final PacketBuffer buffer) {

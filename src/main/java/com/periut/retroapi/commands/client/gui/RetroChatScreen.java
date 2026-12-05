@@ -15,6 +15,8 @@ import org.lwjgl.input.Mouse;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.awt.Desktop;
+import java.net.URI;
 
 /**
  * The chat screen, opened with the chat key.
@@ -205,7 +207,7 @@ public class RetroChatScreen extends Screen {
 
     private void openUrl(final String url) {
         try {
-            java.awt.Desktop.getDesktop().browse(new java.net.URI(url));
+            Desktop.getDesktop().browse(new URI(url));
         } catch (final Exception ignored) {
             // No browser, no desktop, or a malformed link - none of it worth a crash.
         }

@@ -4,6 +4,7 @@ import com.periut.retroapi.RetroAPI;
 import com.periut.retroapi.commands.optionaldep.cryonicconfig.CryonicConfigCompat;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
+import com.periut.retroapi.commands.network.ServerCommandNetworking;
 
 /**
  * State shared by the command system, and its start-up.
@@ -38,7 +39,7 @@ public final class RetroCommands {
         // singleplayer commands run against that world and the tree describes it.
         if (FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER) {
             RetroCommandManager.setInstance(new RetroCommandManager(RegistrationEnvironment.DEDICATED));
-            com.periut.retroapi.commands.network.ServerCommandNetworking.register();
+            ServerCommandNetworking.register();
         }
 
         RetroAPI.LOGGER.debug("RetroAPI commands ready");

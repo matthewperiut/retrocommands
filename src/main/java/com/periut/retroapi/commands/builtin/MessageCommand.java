@@ -18,6 +18,9 @@ import static com.periut.retroapi.commands.argument.EntityArgumentType.getPlayer
 import static com.periut.retroapi.commands.argument.EntityArgumentType.players;
 import static com.periut.retroapi.commands.argument.MessageArgumentType.getMessage;
 import static com.periut.retroapi.commands.argument.MessageArgumentType.message;
+import com.periut.retroapi.commands.CommandUtil;
+import com.periut.retroapi.commands.argument.EntityArgumentType;
+import com.periut.retroapi.commands.argument.MessageArgumentType;
 
 /** {@code /msg <targets> <message>}, aliased to {@code /tell} and {@code /w} as in modern. */
 public final class MessageCommand {
@@ -38,7 +41,7 @@ public final class MessageCommand {
                         }
 
                         source.sendFeedback(Text.literal("You whisper to "
-                            + com.periut.retroapi.commands.CommandUtil.joinNames(targets) + ": " + text)
+                            + CommandUtil.joinNames(targets) + ": " + text)
                             .formatted(Formatting.GRAY));
                         return Command.SINGLE_SUCCESS;
                     }))));

@@ -12,6 +12,8 @@ import net.minecraft.world.World;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
  * Who is running a command, and everything a command is allowed to know about them.
@@ -194,7 +196,7 @@ public class RetroCommandSource {
     }
 
     public List<String> getPlayerNames() {
-        final java.util.Set<String> names = new java.util.LinkedHashSet<>();
+        final Set<String> names = new LinkedHashSet<>();
         for (final PlayerEntity player : getPlayers()) {
             names.add(player.name);
         }

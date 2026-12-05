@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
+import com.periut.retroapi.text.Texts;
 
 /**
  * Asks the server what could come next, the way modern Minecraft's completion request does.
@@ -73,7 +74,7 @@ public final class ClientSuggestions {
             final Message tooltip = suggestion.getTooltip();
             buffer.writeBoolean(tooltip != null);
             if (tooltip != null) {
-                buffer.writeString(TextCodec.toJson(com.periut.retroapi.text.Texts.of(tooltip)));
+                buffer.writeString(TextCodec.toJson(Texts.of(tooltip)));
             }
         }
     }

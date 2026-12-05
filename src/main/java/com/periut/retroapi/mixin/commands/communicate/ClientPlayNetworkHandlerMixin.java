@@ -1,4 +1,6 @@
 package com.periut.retroapi.mixin.commands.communicate;
+
+import com.periut.retroapi.register.blockentity.PendingBlockEntitySync;
  
  import com.periut.retroapi.commands.RetroCommands;
  import net.minecraft.client.network.ClientNetworkHandler;
@@ -16,6 +18,6 @@ package com.periut.retroapi.mixin.commands.communicate;
          RetroCommands.mp_op = false;
          // Joining somewhere new: block-entity state still waiting for a chunk belongs to the world
          // being left, and a position means something else entirely in this one.
-         com.periut.retroapi.register.blockentity.PendingBlockEntitySync.clear();
+         PendingBlockEntitySync.clear();
      }
  }

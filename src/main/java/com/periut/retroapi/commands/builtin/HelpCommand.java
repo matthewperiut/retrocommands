@@ -24,6 +24,11 @@ import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
 import static com.periut.retroapi.commands.RetroCommandManager.argument;
 import static com.periut.retroapi.commands.RetroCommandManager.literal;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
+import com.periut.retroapi.commands.RetroCommandManager;
+import com.periut.retrocommands.api.CommandRegistry;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * {@code /help [page|command]}.
@@ -51,8 +56,8 @@ public final class HelpCommand {
                 .executes(context -> describe(context, dispatcher, StringArgumentType.getString(context, "command")))));
     }
 
-    private static java.util.concurrent.CompletableFuture<Suggestions> suggestCommands(
-        final CommandDispatcher<RetroCommandSource> dispatcher, final RetroCommandSource source, final com.mojang.brigadier.suggestion.SuggestionsBuilder builder) {
+    private static CompletableFuture<Suggestions> suggestCommands(
+        final CommandDispatcher<RetroCommandSource> dispatcher, final RetroCommandSource source, final SuggestionsBuilder builder) {
         final List<String> names = new ArrayList<>();
         for (final CommandNode<RetroCommandSource> node : dispatcher.getRoot().getChildren()) {
             if (node.canUse(source)) {
@@ -84,6 +89,10 @@ public final class HelpCommand {
 
     private static int describe(final CommandContext<RetroCommandSource> context, final CommandDispatcher<RetroCommandSource> dispatcher, final String command) throws CommandSyntaxException {
         final RetroCommandSource source = context.getSource();
+        // A command from the old Retro Commands API carries its own manual; its tree is one opaque argument.
+        if (CommandRegistry.manual(source, command)) {
+            return 1;
+        }
         final var parsed = dispatcher.parse(command, source);
 
         if (parsed.getContext().getNodes().isEmpty()) {

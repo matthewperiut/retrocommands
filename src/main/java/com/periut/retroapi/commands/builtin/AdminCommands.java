@@ -20,6 +20,9 @@ import static com.periut.retroapi.commands.RetroCommandManager.argument;
 import static com.periut.retroapi.commands.RetroCommandManager.literal;
 import static com.periut.retroapi.commands.argument.MessageArgumentType.getMessage;
 import static com.periut.retroapi.commands.argument.MessageArgumentType.message;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+import com.periut.retroapi.commands.RetroCommandManager;
+import com.periut.retroapi.commands.argument.MessageArgumentType;
 
 /**
  * The operator commands: {@code op}, {@code deop}, {@code kick}, {@code ban}, {@code ban-ip},
@@ -90,7 +93,7 @@ public final class AdminCommands {
             }));
     }
 
-    private static com.mojang.brigadier.builder.RequiredArgumentBuilder<RetroCommandSource, String> playerName(final String name) {
+    private static RequiredArgumentBuilder<RetroCommandSource, String> playerName(final String name) {
         return argument(name, StringArgumentType.word())
             .suggests((context, builder) -> SuggestionHelper.suggestMatching(context.getSource().getPlayerNames(), builder));
     }

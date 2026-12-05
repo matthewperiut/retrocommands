@@ -12,6 +12,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import com.periut.retroapi.gamemode.RetroGameModes;
+import com.periut.retroapi.gamerule.RetroGameRules;
 
 /**
  * Opens the mod's chat screen wherever the game would have opened beta's.
@@ -38,8 +40,8 @@ public class MinecraftChatScreenMixin {
             ClientCommands.onDisconnect();
             // Leaving a server: its game rules stop applying, and this game's own world data is the
             // truth again the moment a singleplayer world is opened.
-            com.periut.retroapi.gamerule.RetroGameRules.clearRemote();
-            com.periut.retroapi.gamemode.RetroGameModes.clearRemote();
+            RetroGameRules.clearRemote();
+            RetroGameModes.clearRemote();
         } else {
             ClientCommands.onWorldLoad();
             RetroChatHud.getInstance().clear();
