@@ -21,7 +21,7 @@ public class ServerLoginNetworkHandlerMixin {
 
 	@Inject(method = "onHandshake", at = @At("HEAD"))
 	private void retrocommands$checkOsl(HandshakePacket packet, CallbackInfo ci) {
-		if (OslShim.HANDSHAKE_KEY.equals(packet.name)) {
+		if (OslShim.announcesOsl(packet.name)) {
 			this.retrocommands$osl = true;
 		}
 	}

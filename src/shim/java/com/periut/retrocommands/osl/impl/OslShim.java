@@ -29,6 +29,15 @@ public final class OslShim {
 
 	private OslShim() {}
 
+	/**
+	 * Whether a client's handshake name announces OSL. Not an exact match like OSL's own: other
+	 * mods tack their own flags on (Glass Networking appends {@code ";glassnetworking;"}), so the
+	 * name is read as a {@code ;}-separated list, the way Glass Networking reads it.
+	 */
+	public static boolean announcesOsl(String handshakeName) {
+		return handshakeName != null && java.util.Arrays.asList(handshakeName.split(";")).contains(HANDSHAKE_KEY);
+	}
+
 	/** Called once from the mod's main entrypoint, before anything registers a channel. */
 	public static void init() {
 		if (REAL_OSL) {
