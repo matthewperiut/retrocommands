@@ -45,34 +45,14 @@ repositories {
 }
 
 dependencies {
-    def retroCommandsJar = configurations.detachedConfiguration(
-      dependencies.create("maven.modrinth:retrocommands:${project.properties['retrocommands_version']}")
-    )
-    retroCommandsJar.transitive = false
-    modLocalRuntime files(zipTree(retroCommandsJar.singleFile).matching { include 'META-INF/jars/*.jar' }.files)
-}
-```
-or build.gradle.kts if that's your tempo
-```gradle
-repositories {
-    exclusiveContent {
-         forRepository {
-                 maven("https://api.modrinth.com/maven")
-         }
-         filter {
-                 includeGroup("maven.modrinth")
-         }
-    }
-}
-
-dependencies {
-        val retroCommandsJar = configurations.detachedConfiguration(
-            dependencies.create("maven.modrinth:retrocommands:${project.properties["retrocommands_version"]}")
-          ).apply { isTransitive = false }
-          modLocalRuntime(files(zipTree(retroCommandsJar.singleFile).matching { include("META-INF/jars/*.jar") }.files))
+    // ornithe: "${retrocommands_version}", babric: "${retrocommands_version}+babric"
+    modImplementation("maven.modrinth:retrocommands:${project.retrocommands_version}") {
+        transitive = false
     }
 }
 ```
+Retro Commands nests nothing your dev environment has to unpack: it carries its own small,
+wire-compatible stand-in for OSL networking and uses real OSL instead whenever it is installed.
 
 fabric.mod.json
 ```json

@@ -1,5 +1,6 @@
 package com.periut.retrocommands;
 
+import com.periut.retrocommands.osl.impl.OslShim;
 import com.periut.retroapi.commands.RetroCommands;
 import com.periut.retroapi.commands.network.ServerCommandNetworking;
 import com.periut.retroapi.commands.util.NetworkingUtil;
@@ -14,6 +15,7 @@ public final class RetroCommandsMod {
 	private RetroCommandsMod() {}
 
 	public static void init() {
+		OslShim.init(); // before anything below registers a channel
 		RetroCommands.init();
 	}
 

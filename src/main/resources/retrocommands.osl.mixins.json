@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.periut.retrocommands.osl.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.periut.retrocommands.osl.mixin.OslShimMixinPlugin",
+  "mixins": [
+    "PacketAccessor"
+  ],
+  "client": [
+    "HandshakePacketMixin"
+  ],
+  "server": [
+    "ServerLoginNetworkHandlerMixin",
+    "ServerPlayNetworkHandlerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

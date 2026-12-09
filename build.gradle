@@ -1,3 +1,8 @@
+import org.objectweb.asm.ClassReader
+import org.objectweb.asm.ClassWriter
+import org.objectweb.asm.commons.ClassRemapper
+import org.objectweb.asm.commons.Remapper
+
 plugins {
 	id 'maven-publish'
 	id 'net.fabricmc.fabric-loom-remap' version '1.17.13'
@@ -22,13 +27,11 @@ loom {
 // that code merely touches (registries, game modes, game rules, dimensions).
 sourceSets.main.java.srcDir 'src/shim/java'
 
-// The OSL gen2 modules the command system needs, jar-in-jar'd so the mod runs standalone.
-// Same set and versions as RetroAPI (OSL 0.27.0): osl-networking needs the other five.
-//
-// These are nested into the ornithe jar by `include` below. The -babric jar is produced by
-// reverse-converting that jar, and retroconvert reverse-converts META-INF/jars/ entries along
-// with it - so the babric jar carries the same modules, babric-mapped. One source of truth for
-// both flavours; do NOT also list them in `retroconvert { bundle ... }` or they land twice.
+// OSL gen2 modules (OSL 0.27.0, same as RetroAPI). Retro Commands does NOT ship or depend on them:
+// the command system's OSL calls are relocated onto a small stand-in (com.periut.retrocommands.osl,
+// see relocateOsl below) that speaks OSL's protocol itself and forwards to real OSL when it is
+// installed. They are here to compile that bridge and, at dev runtime, to exercise it; run with
+// -PnoOsl to exercise the stand-in alone.
 ext.oslModules = [
 	"net.ornithemc.osl-gen2:core:0.13.1+mca1.0.1_01-mc14w26c",
 	"net.ornithemc.osl-gen2:entrypoints:0.6.1+mca1.0.1_01-mc1.5.2",
@@ -106,23 +109,17 @@ dependencies {
 
 	modCompileOnly "net.modificationstation:StationAPI:${project.stapi_version}"
 
-	// OSL: compile against it, dev-run against it, and ship it nested rather than as a
-	// published coordinate. `include` is not a published configuration, so this embeds the
-	// modules without exporting them to anyone who depends on retrocommands.
+	// OSL: compile the bridge against it, and dev-run against it unless -PnoOsl. Never shipped.
 	oslModules.each {
 		modCompileOnly it
-		modLocalRuntime it
-		include it
+		if (!project.hasProperty('noOsl')) {
+			modLocalRuntime it
+		}
 	}
 
-	// osl-networking's API uses netty ByteBuf, which b1.7.3 doesn't ship - JiJ it (same as retroapi).
-	include "io.netty:netty-buffer:4.1.77.Final"
-	include "io.netty:netty-common:4.1.77.Final"
-
 	// babric's launch has no jopt-simple, which fabric-loader parses its arguments with.
-	// retroconvert used to add this itself, but only as part of the `retroconvert { bundle }`
-	// pass - and that pass is skipped entirely once the bundle list is empty, which it now is
-	// (OSL is nested by `include` above instead). Nest it ourselves so the babric jar keeps it.
+	// retroconvert only adds it during a `retroconvert { bundle }` pass, and there is none, so
+	// nest it ourselves so the babric jar keeps it.
 	include "net.sf.jopt-simple:jopt-simple:5.0.4"
 
 	// Reached purely by reflection (CryonicConfigCompat), so it is not on the compile
@@ -140,6 +137,41 @@ dependencies {
 // strips LWJGL 2 from minecraftCompileLibraries and crashes LVT generation.
 configurations.matching { it.name.toLowerCase().contains('runtime') }.configureEach {
 	exclude group: 'org.lwjgl.lwjgl'
+}
+
+// Points the compiled command system's OSL references at the stand-in in com.periut.retrocommands.osl,
+// so src/main/java stays byte for byte RetroAPI's. io/netty/buffer/ByteBuf goes too: it is only the
+// (discarded) return type of OSL's PacketBuffer writes, and b1.7.3 has no netty. The stand-in's own
+// package is skipped, so its bridge keeps talking to real OSL.
+tasks.named('compileJava', JavaCompile) {
+	// A partial recompile would see this task's previous, already-relocated output on its classpath.
+	options.incremental = false
+	outputs.cacheIf { false }
+	def classes = destinationDirectory
+	doLast {
+		def shim = 'com/periut/retrocommands/osl/'
+		def remapper = new Remapper() {
+			@Override
+			String map(String name) {
+				if (name.startsWith('net/ornithemc/osl/')) return shim + name.substring('net/ornithemc/osl/'.length())
+				if (name == 'io/netty/buffer/ByteBuf') return shim + 'networking/api/PacketBuffer'
+				return name
+			}
+		}
+		def root = classes.get().asFile
+		def leftovers = []
+		root.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+			if (!f.name.endsWith('.class')) return
+			def path = root.toPath().relativize(f.toPath()).toString().replace(File.separatorChar, (char) '/')
+			if (path.startsWith(shim)) return
+			def writer = new ClassWriter(0)
+			new ClassReader(f.bytes).accept(new ClassRemapper(writer, remapper), 0)
+			f.bytes = writer.toByteArray()
+			def text = new String(f.bytes, 'ISO-8859-1')
+			if (text.contains('net/ornithemc/') || text.contains('io/netty/')) leftovers << path
+		}
+		if (leftovers) throw new GradleException("OSL/netty references survived relocation in: ${leftovers}")
+	}
 }
 
 processResources {

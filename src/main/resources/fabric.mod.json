@@ -14,25 +14,23 @@
   "icon": "assets/spc/icon.png",
   "environment": "*",
   "entrypoints": {
-    "init": [
+    "main": [
       "com.periut.retrocommands.RetroCommandsMod::init"
     ],
-    "client-init": [
+    "client": [
       "com.periut.retrocommands.RetroCommandsMod::initClient"
     ],
-    "server-init": [
+    "server": [
       "com.periut.retrocommands.RetroCommandsMod::initServer"
     ]
   },
   "mixins": [
-    "retrocommands.mixins.json"
+    "retrocommands.mixins.json",
+    "retrocommands.osl.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.17.3",
-    "minecraft": "1.0.0-beta.7.3",
-    "osl-entrypoints": ">=0.5.0",
-    "osl-lifecycle-events": ">=0.6.0",
-    "osl-networking": ">=0.12.2-"
+    "minecraft": "1.0.0-beta.7.3"
   },
   "suggests": {
     "stationapi": "*"
